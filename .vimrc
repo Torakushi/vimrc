@@ -477,8 +477,8 @@ augroup nerdtree_behavior
         \ let buf=bufnr() | buffer# | execute "normal! \<C-W>w" | execute 'buffer'.buf | endif
 augroup END
 
-nnoremap <C-t> :NERDTreeToggle<CR>
-nnoremap <C-e> :NERDTreeFind<CR>
+nnoremap <silent> <leader>n :NERDTreeToggle<CR>
+nnoremap <silent> <leader>N :NERDTreeFind<CR>
 
 
 " ================================================================================
