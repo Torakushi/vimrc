@@ -110,6 +110,15 @@ set re=0
 "                                    LSP
 " ==============================================================================
 
+function! s:lsp_restart_file() abort
+  let l:file = expand('%:p')
+  let l:view = winsaveview()
+  update
+  bdelete
+  execute 'edit' fnameescape(l:file)
+  call winrestview(l:view)
+endfunction
+
 " Function to run when an LSP server is attached to the current buffer
 function! s:on_lsp_buffer_enabled() abort
   " Enable LSP-powered completion for this buffer
@@ -139,6 +148,8 @@ function! s:on_lsp_buffer_enabled() abort
   " ---------- LSP actions ----------
   " Rename symbol
   nmap <buffer> <leader>rn <plug>(lsp-rename)
+  " Restart file: didClose + didOpen, un-freezes a server stuck on stale diagnostics
+  nnoremap <buffer> <leader>rf :call <SID>lsp_restart_file()<CR>
   " Code action (add missing import, quick fixes)
   nnoremap <buffer> <leader>ca :LspCodeAction<CR>
   " Jump to previous diagnostic
