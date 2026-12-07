@@ -72,3 +72,6 @@ inoremap <buffer> \cup ∪
 inoremap <buffer> \cap ∩
 inoremap <buffer> \empty ∅
 inoremap <buffer> \inv ⁻¹
+
+" Goal view (vim-lsp-settings lake server), follows the cursor once toggled
+nnoremap <buffer> <silent> <leader>G :LspLeanGoalToggle<CR>
